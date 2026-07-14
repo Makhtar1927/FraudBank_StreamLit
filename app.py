@@ -9,18 +9,18 @@ from sklearn.metrics import accuracy_score, f1_score, confusion_matrix, classifi
 
 FICHIER_DONNEES = "scenario1_propre.csv"
 
-# ----------------------------------------------------------------- palette
-SURFACE = "#fcfcfb"
-INK = "#0b0b0b"
-INK2 = "#52514e"
-MUTED = "#898781"
-GRID = "#e1e0d9"
-BASELINE = "#c3c2b7"
-BLEU = "#2a78d6"
-BLEU_CLAIR = "#cde2fb"
-BLEU_FONCE = "#184f95"
-STATUT = {"Normal": "#0ca30c", "Suspect": "#fab219", "Fraude": "#d03b3b"}
-SEQUENTIEL = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
+# ----------------------------------------------------------------- palette (glassmorphism dark)
+SURFACE = "#0d1117"
+INK = "#e6edf3"
+INK2 = "#c9d1d9"
+MUTED = "#8b949e"
+GRID = "rgba(255,255,255,0.08)"
+BASELINE = "rgba(255,255,255,0.15)"
+BLEU = "#58a6ff"
+BLEU_CLAIR = "rgba(88,166,255,0.25)"
+BLEU_FONCE = "#1f6feb"
+STATUT = {"Normal": "#3fb950", "Suspect": "#d29922", "Fraude": "#f85149"}
+SEQUENTIEL = ["#1f3a5f", "#1f5fa8", "#1f6feb", "#388bfd", "#58a6ff", "#79c0ff", "#a5d6ff"]
 
 plt.rcParams.update({
     "font.family": "sans-serif",
@@ -29,6 +29,8 @@ plt.rcParams.update({
     "axes.labelcolor": INK2,
     "xtick.color": MUTED,
     "ytick.color": MUTED,
+    "figure.facecolor": "#161b22",
+    "axes.facecolor": "#161b22",
 })
 
 
@@ -218,71 +220,217 @@ def entrainer_modele(df):
 # ----------------------------------------------------------------- style
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-html, body, [class*="st-"], .stMarkdown, button, input, textarea {
-    font-family: 'Roboto', system-ui, -apple-system, sans-serif !important;
+html, body, [class*="st-"], .stMarkdown, button, input, textarea, select {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
 }
+
+/* ── Fond global dégradé sombre ── */
+.stApp {
+    background: linear-gradient(135deg, #0d1117 0%, #0f1923 40%, #111827 100%) !important;
+    min-height: 100vh;
+}
+
+/* Fond de la sidebar si présente */
+section[data-testid="stSidebar"] {
+    background: rgba(13, 17, 23, 0.85) !important;
+    border-right: 1px solid rgba(255,255,255,0.06);
+}
+
 #MainMenu, footer { visibility: hidden; }
-header[data-testid="stHeader"] { background: transparent; }
+header[data-testid="stHeader"] {
+    background: rgba(13, 17, 23, 0.6) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
 
-.block-container { padding-top: 2.2rem; max-width: 1150px; }
+.block-container { padding-top: 2.4rem; max-width: 1180px; }
 
-.hero { margin-bottom: 0.4rem; }
-.hero h1 { font-size: 1.7rem; font-weight: 700; color: #0b0b0b;
-           letter-spacing: -0.01em; margin: 0; }
-.hero p { color: #52514e; margin: 0.25rem 0 0 0; font-size: 0.95rem; }
-.hero .puce { display: inline-block; background: #e3edfa; color: #1c5cab;
-              border-radius: 100px; padding: 2px 12px; font-size: 0.78rem;
-              font-weight: 500; margin-left: 8px; vertical-align: 2px; }
+/* ── Hero ── */
+.hero { margin-bottom: 1rem; }
+.hero h1 {
+    font-size: 1.85rem; font-weight: 700;
+    background: linear-gradient(90deg, #e6edf3 0%, #79c0ff 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em; margin: 0;
+}
+.hero p { color: #8b949e; margin: 0.3rem 0 0 0; font-size: 0.95rem; }
+.hero .puce {
+    display: inline-block;
+    background: rgba(88,166,255,0.15);
+    color: #79c0ff;
+    border: 1px solid rgba(88,166,255,0.3);
+    border-radius: 100px; padding: 2px 14px;
+    font-size: 0.78rem; font-weight: 600;
+    margin-left: 10px; vertical-align: 3px;
+}
 
+/* ── Cartes glassmorphism ── */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: #fcfcfb;
-    border: 1px solid rgba(11, 11, 11, 0.08);
-    border-radius: 16px;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 2px 10px rgba(0,0,0,0.04);
+    background: rgba(22, 27, 34, 0.65) !important;
+    backdrop-filter: blur(16px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 18px !important;
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255,255,255,0.06) !important;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: rgba(88, 166, 255, 0.2) !important;
+    box-shadow:
+        0 6px 32px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(88,166,255,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.08) !important;
 }
 div[data-testid="stVerticalBlockBorderWrapper"] > div > div[data-testid="stVerticalBlock"] {
-    padding: 0.35rem 0.4rem;
+    padding: 0.5rem 0.6rem;
 }
-.card-titre { font-size: 0.95rem; font-weight: 500; color: #0b0b0b;
-              margin: 0 0 0.1rem 0.2rem; }
-.card-sous-titre { font-size: 0.8rem; color: #898781; margin: -2px 0 0.3rem 0.2rem; }
 
+.card-titre {
+    font-size: 0.95rem; font-weight: 600;
+    color: #e6edf3;
+    margin: 0 0 0.1rem 0.2rem;
+}
+.card-sous-titre {
+    font-size: 0.8rem; color: #6e7681;
+    margin: -2px 0 0.4rem 0.2rem;
+}
+
+/* ── Métriques ── */
 [data-testid="stMetric"] {
-    background: #fcfcfb;
-    border: 1px solid rgba(11, 11, 11, 0.08);
-    border-radius: 16px;
-    padding: 14px 20px 12px 20px;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 2px 10px rgba(0,0,0,0.04);
+    background: rgba(22, 27, 34, 0.7) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px !important;
+    padding: 16px 22px 14px 22px !important;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.35) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-[data-testid="stMetricLabel"] p { color: #52514e; font-size: 0.85rem; }
-[data-testid="stMetricValue"] { color: #0b0b0b; font-weight: 700; }
+[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(88,166,255,0.15) !important;
+}
+[data-testid="stMetricLabel"] p { color: #8b949e !important; font-size: 0.82rem !important; }
+[data-testid="stMetricValue"] { color: #e6edf3 !important; font-weight: 700 !important; }
+[data-testid="stMetricDelta"] { color: #3fb950 !important; }
 
-.stTabs [data-baseweb="tab-list"] { gap: 6px; border-bottom: 1px solid #e1e0d9; }
-.stTabs [data-baseweb="tab"] { height: 46px; padding: 0 18px; color: #52514e;
-                               font-weight: 500; background: transparent; }
-.stTabs [aria-selected="true"] { color: #2a78d6; }
-.stTabs [data-baseweb="tab-highlight"] { background-color: #2a78d6;
-                                         height: 3px; border-radius: 3px 3px 0 0; }
-.stTabs [data-baseweb="tab-border"] { background: transparent; }
+/* ── Onglets ── */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: transparent;
+}
+.stTabs [data-baseweb="tab"] {
+    height: 44px; padding: 0 20px;
+    color: #8b949e; font-weight: 500;
+    background: transparent;
+    border-radius: 8px 8px 0 0;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+.stTabs [data-baseweb="tab"]:hover { color: #c9d1d9; background: rgba(255,255,255,0.04); }
+.stTabs [aria-selected="true"] { color: #58a6ff !important; }
+.stTabs [data-baseweb="tab-highlight"] {
+    background: linear-gradient(90deg, #1f6feb, #58a6ff) !important;
+    height: 2px; border-radius: 2px 2px 0 0;
+}
+.stTabs [data-baseweb="tab-border"] { background: transparent !important; }
+.stTabs [data-baseweb="tab-panel"] { padding-top: 1.2rem; }
 
+/* ── Boutons ── */
 .stFormSubmitButton button, .stButton button {
-    background: #2a78d6; color: #ffffff; border: none; border-radius: 100px;
-    padding: 0.55rem 1.8rem; font-weight: 500;
-    box-shadow: 0 1px 3px rgba(42, 120, 214, 0.35);
-    transition: background 0.15s ease;
+    background: linear-gradient(135deg, #1f6feb 0%, #58a6ff 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 100px !important;
+    padding: 0.6rem 2rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em;
+    box-shadow: 0 2px 12px rgba(31, 111, 235, 0.4) !important;
+    transition: all 0.2s ease !important;
 }
 .stFormSubmitButton button:hover, .stButton button:hover {
-    background: #256abf; color: #ffffff;
+    background: linear-gradient(135deg, #388bfd 0%, #79c0ff 100%) !important;
+    box-shadow: 0 4px 20px rgba(88, 166, 255, 0.55) !important;
+    transform: translateY(-1px);
 }
-[data-testid="stForm"] { border: none; padding: 0; }
+[data-testid="stForm"] { border: none !important; padding: 0 !important; }
 
-.resultat { border-radius: 12px; padding: 14px 18px; font-weight: 500;
-            font-size: 1.02rem; margin: 0.4rem 0 0.8rem 0; }
-.resultat.normal  { background: #e7f4e7; color: #0a5c0a; }
-.resultat.suspect { background: #fdf3d9; color: #7a5200; }
-.resultat.fraude  { background: #fae3e3; color: #9c2626; }
+/* ── Inputs ── */
+[data-testid="stTextInput"] input,
+[data-baseweb="select"] > div,
+[data-testid="stNumberInput"] input {
+    background: rgba(22, 27, 34, 0.8) !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+    border-radius: 10px !important;
+    color: #e6edf3 !important;
+    transition: border-color 0.2s ease;
+}
+[data-testid="stTextInput"] input:focus,
+[data-testid="stNumberInput"] input:focus {
+    border-color: rgba(88,166,255,0.5) !important;
+    box-shadow: 0 0 0 3px rgba(88,166,255,0.12) !important;
+}
+
+/* ── Slider ── */
+[data-testid="stSlider"] [role="slider"] {
+    background: #58a6ff !important;
+    box-shadow: 0 0 8px rgba(88,166,255,0.6) !important;
+}
+
+/* ── Résultat de prédiction ── */
+.resultat {
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-weight: 600;
+    font-size: 1.02rem;
+    margin: 0.5rem 0 0.9rem 0;
+    backdrop-filter: blur(8px);
+    letter-spacing: 0.01em;
+}
+.resultat.normal  {
+    background: rgba(63, 185, 80, 0.12);
+    color: #3fb950;
+    border: 1px solid rgba(63,185,80,0.3);
+    box-shadow: 0 0 20px rgba(63,185,80,0.1);
+}
+.resultat.suspect {
+    background: rgba(210, 153, 34, 0.12);
+    color: #d29922;
+    border: 1px solid rgba(210,153,34,0.3);
+    box-shadow: 0 0 20px rgba(210,153,34,0.1);
+}
+.resultat.fraude  {
+    background: rgba(248, 81, 73, 0.12);
+    color: #f85149;
+    border: 1px solid rgba(248,81,73,0.3);
+    box-shadow: 0 0 20px rgba(248,81,73,0.1);
+}
+
+/* ── Dataframe ── */
+[data-testid="stDataFrame"] {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ── Code block ── */
+.stCode {
+    background: rgba(13,17,23,0.9) !important;
+    border: 1px solid rgba(255,255,255,0.06) !important;
+    border-radius: 12px !important;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(88,166,255,0.3); }
 </style>
 """
 
