@@ -9,18 +9,18 @@ from sklearn.metrics import accuracy_score, f1_score, confusion_matrix, classifi
 
 FICHIER_DONNEES = "scenario1_propre.csv"
 
-# ----------------------------------------------------------------- palette (glassmorphism dark)
-SURFACE = "#0d1117"
-INK = "#e6edf3"
-INK2 = "#c9d1d9"
-MUTED = "#8b949e"
-GRID = (1.0, 1.0, 1.0, 0.08)
-BASELINE = (1.0, 1.0, 1.0, 0.15)
-BLEU = "#58a6ff"
-BLEU_CLAIR = (0.345, 0.651, 1.0, 0.25)
-BLEU_FONCE = "#1f6feb"
-STATUT = {"Normal": "#3fb950", "Suspect": "#d29922", "Fraude": "#f85149"}
-SEQUENTIEL = ["#1f3a5f", "#1f5fa8", "#1f6feb", "#388bfd", "#58a6ff", "#79c0ff", "#a5d6ff"]
+# ----------------------------------------------------------------- palette (glassmorphism light)
+SURFACE = "#f8fafc"
+INK = "#0f172a"
+INK2 = "#334155"
+MUTED = "#64748b"
+GRID = (0.0, 0.0, 0.0, 0.06)
+BASELINE = (0.0, 0.0, 0.0, 0.12)
+BLEU = "#1e40af"
+BLEU_CLAIR = (0.118, 0.251, 0.686, 0.12)
+BLEU_FONCE = "#1d4ed8"
+STATUT = {"Normal": "#16a34a", "Suspect": "#ca8a04", "Fraude": "#dc2626"}
+SEQUENTIEL = ["#eff6ff", "#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#3b82f6", "#2563eb"]
 
 plt.rcParams.update({
     "font.family": "sans-serif",
@@ -29,8 +29,8 @@ plt.rcParams.update({
     "axes.labelcolor": INK2,
     "xtick.color": MUTED,
     "ytick.color": MUTED,
-    "figure.facecolor": "#161b22",
-    "axes.facecolor": "#161b22",
+    "figure.facecolor": SURFACE,
+    "axes.facecolor": SURFACE,
 })
 
 
@@ -226,23 +226,23 @@ html, body, [class*="st-"], .stMarkdown, button, input, textarea, select {
     font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
 }
 
-/* ── Fond global dégradé sombre ── */
+/* ── Fond global dégradé clair et doux ── */
 .stApp {
-    background: linear-gradient(135deg, #0d1117 0%, #0f1923 40%, #111827 100%) !important;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%) !important;
     min-height: 100vh;
 }
 
 /* Fond de la sidebar si présente */
 section[data-testid="stSidebar"] {
-    background: rgba(13, 17, 23, 0.85) !important;
-    border-right: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255, 255, 255, 0.8) !important;
+    border-right: 1px solid rgba(0,0,0,0.06);
 }
 
 #MainMenu, footer { visibility: hidden; }
 header[data-testid="stHeader"] {
-    background: rgba(13, 17, 23, 0.6) !important;
+    background: rgba(255, 255, 255, 0.4) !important;
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
 }
 
 .block-container { padding-top: 2.4rem; max-width: 1180px; }
@@ -251,39 +251,38 @@ header[data-testid="stHeader"] {
 .hero { margin-bottom: 1rem; }
 .hero h1 {
     font-size: 1.85rem; font-weight: 700;
-    background: linear-gradient(90deg, #e6edf3 0%, #79c0ff 100%);
+    background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 100%);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     letter-spacing: -0.02em; margin: 0;
 }
-.hero p { color: #8b949e; margin: 0.3rem 0 0 0; font-size: 0.95rem; }
+.hero p { color: #475569; margin: 0.3rem 0 0 0; font-size: 0.95rem; }
 .hero .puce {
     display: inline-block;
-    background: rgba(88,166,255,0.15);
-    color: #79c0ff;
-    border: 1px solid rgba(88,166,255,0.3);
+    background: rgba(30,64,175,0.1);
+    color: #1e40af;
+    border: 1px solid rgba(30,64,175,0.25);
     border-radius: 100px; padding: 2px 14px;
     font-size: 0.78rem; font-weight: 600;
     margin-left: 10px; vertical-align: 3px;
 }
 
-/* ── Cartes glassmorphism ── */
+/* ── Cartes glassmorphism clair ── */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: rgba(22, 27, 34, 0.65) !important;
+    background: rgba(255, 255, 255, 0.6) !important;
     backdrop-filter: blur(16px) saturate(160%) !important;
     -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
     border-radius: 18px !important;
     box-shadow:
-        0 4px 24px rgba(0, 0, 0, 0.4),
-        inset 0 1px 0 rgba(255,255,255,0.06) !important;
+        0 8px 32px rgba(31, 38, 135, 0.04),
+        inset 0 1px 0 rgba(255,255,255,0.8) !important;
     transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 div[data-testid="stVerticalBlockBorderWrapper"]:hover {
-    border-color: rgba(88, 166, 255, 0.2) !important;
+    border-color: rgba(30, 64, 175, 0.18) !important;
     box-shadow:
-        0 6px 32px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(88,166,255,0.1),
-        inset 0 1px 0 rgba(255,255,255,0.08) !important;
+        0 12px 40px rgba(31, 38, 135, 0.08),
+        inset 0 1px 0 rgba(255,255,255,0.9) !important;
 }
 div[data-testid="stVerticalBlockBorderWrapper"] > div > div[data-testid="stVerticalBlock"] {
     padding: 0.5rem 0.6rem;
@@ -291,49 +290,49 @@ div[data-testid="stVerticalBlockBorderWrapper"] > div > div[data-testid="stVerti
 
 .card-titre {
     font-size: 0.95rem; font-weight: 600;
-    color: #e6edf3;
+    color: #0f172a;
     margin: 0 0 0.1rem 0.2rem;
 }
 .card-sous-titre {
-    font-size: 0.8rem; color: #6e7681;
+    font-size: 0.8rem; color: #64748b;
     margin: -2px 0 0.4rem 0.2rem;
 }
 
 /* ── Métriques ── */
 [data-testid="stMetric"] {
-    background: rgba(22, 27, 34, 0.7) !important;
+    background: rgba(255, 255, 255, 0.65) !important;
     backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
     border-radius: 16px !important;
     padding: 16px 22px 14px 22px !important;
-    box-shadow: 0 2px 16px rgba(0,0,0,0.35) !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02) !important;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 [data-testid="stMetric"]:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 24px rgba(0,0,0,0.5), 0 0 0 1px rgba(88,166,255,0.15) !important;
+    box-shadow: 0 8px 24px rgba(31,38,135,0.06), 0 0 0 1px rgba(30,64,175,0.1) !important;
 }
-[data-testid="stMetricLabel"] p { color: #8b949e !important; font-size: 0.82rem !important; }
-[data-testid="stMetricValue"] { color: #e6edf3 !important; font-weight: 700 !important; }
-[data-testid="stMetricDelta"] { color: #3fb950 !important; }
+[data-testid="stMetricLabel"] p { color: #64748b !important; font-size: 0.82rem !important; }
+[data-testid="stMetricValue"] { color: #0f172a !important; font-weight: 700 !important; }
+[data-testid="stMetricDelta"] { color: #16a34a !important; }
 
 /* ── Onglets ── */
 .stTabs [data-baseweb="tab-list"] {
     gap: 4px;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
     background: transparent;
 }
 .stTabs [data-baseweb="tab"] {
     height: 44px; padding: 0 20px;
-    color: #8b949e; font-weight: 500;
+    color: #64748b; font-weight: 500;
     background: transparent;
     border-radius: 8px 8px 0 0;
     transition: color 0.2s ease, background 0.2s ease;
 }
-.stTabs [data-baseweb="tab"]:hover { color: #c9d1d9; background: rgba(255,255,255,0.04); }
-.stTabs [aria-selected="true"] { color: #58a6ff !important; }
+.stTabs [data-baseweb="tab"]:hover { color: #334155; background: rgba(0,0,0,0.02); }
+.stTabs [aria-selected="true"] { color: #1e40af !important; }
 .stTabs [data-baseweb="tab-highlight"] {
-    background: linear-gradient(90deg, #1f6feb, #58a6ff) !important;
+    background: linear-gradient(90deg, #1e40af, #3b82f6) !important;
     height: 2px; border-radius: 2px 2px 0 0;
 }
 .stTabs [data-baseweb="tab-border"] { background: transparent !important; }
@@ -341,19 +340,19 @@ div[data-testid="stVerticalBlockBorderWrapper"] > div > div[data-testid="stVerti
 
 /* ── Boutons ── */
 .stFormSubmitButton button, .stButton button {
-    background: linear-gradient(135deg, #1f6feb 0%, #58a6ff 100%) !important;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%) !important;
     color: #ffffff !important;
     border: none !important;
     border-radius: 100px !important;
     padding: 0.6rem 2rem !important;
     font-weight: 600 !important;
     letter-spacing: 0.01em;
-    box-shadow: 0 2px 12px rgba(31, 111, 235, 0.4) !important;
+    box-shadow: 0 4px 14px rgba(30, 64, 175, 0.25) !important;
     transition: all 0.2s ease !important;
 }
 .stFormSubmitButton button:hover, .stButton button:hover {
-    background: linear-gradient(135deg, #388bfd 0%, #79c0ff 100%) !important;
-    box-shadow: 0 4px 20px rgba(88, 166, 255, 0.55) !important;
+    background: linear-gradient(135deg, #1d4ed8 0%, #60a5fa 100%) !important;
+    box-shadow: 0 6px 20px rgba(30, 64, 175, 0.35) !important;
     transform: translateY(-1px);
 }
 [data-testid="stForm"] { border: none !important; padding: 0 !important; }
@@ -362,22 +361,22 @@ div[data-testid="stVerticalBlockBorderWrapper"] > div > div[data-testid="stVerti
 [data-testid="stTextInput"] input,
 [data-baseweb="select"] > div,
 [data-testid="stNumberInput"] input {
-    background: rgba(22, 27, 34, 0.8) !important;
-    border: 1px solid rgba(255,255,255,0.1) !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: 1px solid rgba(0,0,0,0.08) !important;
     border-radius: 10px !important;
-    color: #e6edf3 !important;
+    color: #0f172a !important;
     transition: border-color 0.2s ease;
 }
 [data-testid="stTextInput"] input:focus,
 [data-testid="stNumberInput"] input:focus {
-    border-color: rgba(88,166,255,0.5) !important;
-    box-shadow: 0 0 0 3px rgba(88,166,255,0.12) !important;
+    border-color: rgba(30,64,175,0.4) !important;
+    box-shadow: 0 0 0 3px rgba(30,64,175,0.08) !important;
 }
 
 /* ── Slider ── */
 [data-testid="stSlider"] [role="slider"] {
-    background: #58a6ff !important;
-    box-shadow: 0 0 8px rgba(88,166,255,0.6) !important;
+    background: #1e40af !important;
+    box-shadow: 0 0 8px rgba(30,64,175,0.4) !important;
 }
 
 /* ── Résultat de prédiction ── */
@@ -391,35 +390,35 @@ div[data-testid="stVerticalBlockBorderWrapper"] > div > div[data-testid="stVerti
     letter-spacing: 0.01em;
 }
 .resultat.normal  {
-    background: rgba(63, 185, 80, 0.12);
-    color: #3fb950;
-    border: 1px solid rgba(63,185,80,0.3);
-    box-shadow: 0 0 20px rgba(63,185,80,0.1);
+    background: rgba(34, 197, 94, 0.12);
+    color: #15803d;
+    border: 1px solid rgba(34, 197, 94, 0.25);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.05);
 }
 .resultat.suspect {
-    background: rgba(210, 153, 34, 0.12);
-    color: #d29922;
-    border: 1px solid rgba(210,153,34,0.3);
-    box-shadow: 0 0 20px rgba(210,153,34,0.1);
+    background: rgba(234, 179, 8, 0.12);
+    color: #a16207;
+    border: 1px solid rgba(234, 179, 8, 0.25);
+    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.05);
 }
 .resultat.fraude  {
-    background: rgba(248, 81, 73, 0.12);
-    color: #f85149;
-    border: 1px solid rgba(248,81,73,0.3);
-    box-shadow: 0 0 20px rgba(248,81,73,0.1);
+    background: rgba(239, 68, 68, 0.12);
+    color: #b91c1c;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.05);
 }
 
 /* ── Dataframe ── */
 [data-testid="stDataFrame"] {
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.06);
+    border: 1px solid rgba(0,0,0,0.05);
 }
 
 /* ── Code block ── */
 .stCode {
-    background: rgba(13,17,23,0.9) !important;
-    border: 1px solid rgba(255,255,255,0.06) !important;
+    background: rgba(255,255,255,0.85) !important;
+    border: 1px solid rgba(0,0,0,0.05) !important;
     border-radius: 12px !important;
 }
 
@@ -427,10 +426,10 @@ div[data-testid="stVerticalBlockBorderWrapper"] > div > div[data-testid="stVerti
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.08);
     border-radius: 3px;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(88,166,255,0.3); }
+::-webkit-scrollbar-thumb:hover { background: rgba(30,64,175,0.25); }
 </style>
 """
 
